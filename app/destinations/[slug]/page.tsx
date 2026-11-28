@@ -25,7 +25,7 @@ export default async function DestinationPage({ params }: Props) {
     <p className="eyebrow mt-6 text-muted-foreground">{destination.locality} / {destination.categories.join(" / ")}</p>
     <h1 className="editorial-title mt-3 text-primary">{destination.name}</h1>
     <div className="swiss-grid mt-8">
-      <div className="planner-module"><DestinationArt destination={destination}/></div>
+      <div className="planner-module"><DestinationArt destination={destination} sizes="(min-width: 1024px) 66vw, 100vw" eager/></div>
       <aside className="weather-module border-t border-border pt-4">
         <h2 className="text-xl font-semibold">Antes de visitar</h2>
         <p className="mt-4 leading-relaxed">{destination.access}</p>

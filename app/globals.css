@@ -15,6 +15,10 @@
   --border: #121611;
   --danger: #9d2525;
   --focus: #183a2b;
+  --sun: #f2b705;
+  --rain: #1f6f9f;
+  --rain-bright: #8fd3f4;
+  --heat: #b8431c;
   --shadow-hard: 4px 4px 0 var(--border);
 }
 /* Light is the product default, independent of system preference. */
@@ -31,6 +35,10 @@
   --color-border: var(--border);
   --color-danger: var(--danger);
   --color-focus: var(--focus);
+  --color-sun: var(--sun);
+  --color-rain: var(--rain);
+  --color-rain-bright: var(--rain-bright);
+  --color-heat: var(--heat);
   --font-sans: var(--font-plex-sans);
   --font-mono: var(--font-plex-mono);
   --radius-xs: 0px;
@@ -59,6 +67,9 @@ body { background: var(--background); color: var(--foreground); font-family: var
 .cta:focus-visible { outline-color: var(--foreground); }
 .nav-link { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; }
 .nav-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* Bloque Forest: invierte los tokens para que enlaces, bordes y foco sigan legibles. */
+.forest { background: #183a2b; color: #f4f3eb; --foreground: #f4f3eb; --muted-foreground: #c5d3c6; --primary: #f4f3eb; --border: #f4f3eb; --focus: #d4f542; --rain: var(--rain-bright); }
+.forest .cta { border-color: #121611; box-shadow: 4px 4px 0 #121611; }
 .skip-link { position: absolute; left: 16px; top: 16px; transform: translateY(-200%); z-index: 20; background: var(--accent); color: var(--accent-foreground); padding: 12px; }
 .skip-link:focus { transform: none; }
 .editorial-section { margin-block: 48px; }

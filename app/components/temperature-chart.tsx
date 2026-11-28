@@ -41,9 +41,18 @@ export function TemperatureChart({ hours }: { hours: HourlyForecast[] }) {
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" className="absolute inset-0 h-full w-full overflow-visible" fill="none">
           {ticks.map((tick) => <line key={tick} x1="0" x2="100" y1={y(tick)} y2={y(tick)} stroke="var(--muted)" strokeOpacity=".45" vectorEffect="non-scaling-stroke"/>)}
           <line x1={x(index)} x2={x(index)} y1="0" y2="100" stroke="var(--border)" strokeDasharray="3 3" vectorEffect="non-scaling-stroke"/>
-          <polyline points={hours.map((hour, i) => `${x(i)},${y(hour.temperature)}`).join(" ")} stroke="var(--primary)" strokeWidth="2" vectorEffect="non-scaling-stroke"/>
+          <polygon points={`0,100 ${hours.map((hour, i) => `${x(i)},${y(hour.temperature)}`).join(" ")} 100,100`} fill="var(--heat)" fillOpacity=".1"/>
+          <polyline points={hours.map((hour, i) => `${x(i)},${y(hour.temperature)}`).join(" ")} stroke="var(--heat)" strokeWidth="2" vectorEffect="non-scaling-stroke"/>
         </svg>
-        <span aria-hidden="true" className="absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 bg-primary outline-2 outline-surface" style={{ left: `${x(index)}%`, top: `${y(selected.temperature)}%` }}/>
+        <span aria-hidden="true" className="absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 bg-heat outline-2 outline-surface" style={{ left: `${x(index)}%`, top: `${y(selected.temperature)}%` }}/>
+      </div>
+      <p aria-hidden="true" className="eyebrow col-start-2 mt-6 text-rain">Probabilidad de lluvia (0–100 %)</p>
+      <div aria-hidden="true" className="relative mt-2 h-20">
+        <span className="data absolute right-0 top-0 text-xs text-muted-foreground">100</span>
+        <span className="data absolute bottom-0 right-0 text-xs text-muted-foreground">0</span>
+      </div>
+      <div aria-hidden="true" onPointerMove={point} onPointerDown={point} className="mt-2 flex h-20 touch-pan-y items-end gap-0.5 border-b border-border">
+        {hours.map((hour, i) => <span key={hour.time} className={`flex-1 bg-rain ${i === index ? "" : "opacity-55"}`} style={{ height: `${hour.precipitationProbability ?? 0}%` }}/>)}
       </div>
       <div aria-hidden="true" className="data col-start-2 mt-2 flex justify-between text-xs text-muted-foreground">
         {[0, 0.25, 0.5, 0.75, 1].map((fraction) => <span key={fraction}>{formatHour(hours[Math.round(fraction * (hours.length - 1))].time)}</span>)}

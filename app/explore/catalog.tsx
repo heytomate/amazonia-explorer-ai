@@ -2,12 +2,20 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { categories, filterDestinations, type Category } from "../../lib/destinations";
 import { DestinationArt } from "../components/destination-art";
 
-export function Catalog() {
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState<Category | "Todos">("Todos");
+export function CatalogFromUrl() {
+  const params = useSearchParams();
+  const query = (params.get("q") ?? "").slice(0, 100);
+  const category = categories.find((item) => item === params.get("categoria")) ?? "Todos";
+  return <Catalog key={JSON.stringify([query, category])} initialQuery={query} initialCategory={category}/>;
+}
+
+function Catalog({ initialQuery, initialCategory }: { initialQuery: string; initialCategory: Category | "Todos" }) {
+  const [query, setQuery] = useState(initialQuery);
+  const [category, setCategory] = useState<Category | "Todos">(initialCategory);
   const results = filterDestinations(query, category);
   const filters = ["Todos", ...categories] as const;
   return <>
