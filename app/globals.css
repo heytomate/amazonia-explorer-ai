@@ -51,6 +51,7 @@ body { background: var(--background); color: var(--foreground); font-family: var
 .swiss-grid > * { grid-column: 1 / -1; min-width: 0; }
 .eyebrow { font-family: var(--font-plex-mono), monospace; font-size: .75rem; line-height: 1.5; letter-spacing: .05em; text-transform: uppercase; font-weight: 500; }
 .editorial-title { font-size: clamp(2.75rem, 6.4vw, 6rem); line-height: 1; font-weight: 700; letter-spacing: -.055em; overflow-wrap: break-word; }
+.data { font-family: var(--font-plex-mono), monospace; font-variant-numeric: tabular-nums; }
 .section-title { font-size: clamp(1.75rem, 3.4vw, 2.5rem); line-height: 1.15; font-weight: 700; letter-spacing: -.035em; }
 .cta { display: inline-flex; min-height: 48px; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; background: var(--accent); color: var(--accent-foreground); border: 1px solid var(--border); font-weight: 600; box-shadow: var(--shadow-hard); transition: transform 160ms, box-shadow 160ms; }
 .cta:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--border); }

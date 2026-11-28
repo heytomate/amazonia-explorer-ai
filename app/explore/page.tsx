@@ -9,6 +9,6 @@ export default function ExplorePage() {
     <h1 className="editorial-title mt-4 text-primary">Explora la Amazonía.</h1>
     <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">Encuentra destinos según tus intereses. Consulta sus fuentes y prepara tu visita con información de referencia.</p>
     <Catalog/>
-    <p className="mt-10 border-t border-border pt-4 text-sm text-muted-foreground">Las fichas no confirman apertura, disponibilidad ni precios actuales. Fotografías y coordenadas se incorporarán tras su verificación.</p>
+    <p className="mt-10 border-t border-border pt-4 text-sm text-muted-foreground">Las fichas no confirman apertura, disponibilidad ni precios actuales. Las fotografías se incorporarán tras verificar su licencia.</p>
   </main>;
 }

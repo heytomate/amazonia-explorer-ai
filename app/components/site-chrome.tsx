@@ -11,7 +11,7 @@ export function SiteHeader() {
         </Link>
         <nav aria-label="Navegación principal" className="flex flex-wrap items-center gap-x-5 gap-y-0 text-sm font-medium">
           <Link className="nav-link" href="/explore">Explorar</Link>
-          <Link className="nav-link" href="/#clima">Clima</Link>
+          <Link className="nav-link" href="/weather">Clima</Link>
           <Link className="nav-link" href="/#planificador">Planificar con IA</Link>
         </nav>
       </div>
