@@ -1,6 +1,6 @@
 # DESIGN.md — Amazonía Explorer AI
 
-**Versión:** 1.0 · DA Design — Amazonian Swiss Brutalism  
+**Versión:** 1.1 · DA Design — Amazonian Swiss Brutalism  
 **Estado:** dirección visual aprobada; implementación pendiente.  
 **Ámbito:** todas las interfaces públicas, privadas, estados y componentes.
 
@@ -23,6 +23,8 @@ Principios: **Hierarchy Before Components**, **No Card by Default**, **Geometry 
 - Mantener contenido legible, navegación predecible y layouts responsive. No sacrificar accesibilidad por estilo.
 
 ## 3. Tokens cromáticos
+
+**Decisión del propietario (28/11/2026):** el tema claro Paper es obligatorio por defecto e independiente del tema del sistema operativo. No activar modo oscuro mediante `prefers-color-scheme`. La columna oscura se conserva como referencia para una opción manual futura, no habilitada en esta fase. Las superficies amplias deben ser claras; Forest se reserva para texto, líneas y acentos.
 
 | Token | Claro | Oscuro | Uso |
 |---|---|---|---|
@@ -96,7 +98,7 @@ Definir variables CSS semánticas en la hoja global existente y mapearlas a Tail
 }
 ```
 
-Usar Carbon sobre Lime, nunca blanco. Moss no se usa como texto pequeño sobre Paper. Verificar contraste en cada estado. Los estados usan icono o texto además del color. Ambos temas comparten jerarquía; no invertir fotografías.
+Usar Carbon sobre Lime, nunca blanco. Moss no se usa como texto pequeño sobre Paper. Verificar contraste en cada estado. Los estados usan icono o texto además del color. Si se habilita un tema oscuro manual en el futuro, conservar la jerarquía y no invertir fotografías.
 
 ## 4. Retícula y ritmo
 
@@ -184,7 +186,7 @@ Español de Perú, Celsius, moneda PEN/S/ para estimaciones y fechas locales. Si
 - [ ] No hay radios decorativos ni estilos predeterminados incompatibles.
 - [ ] La retícula, jerarquía, tipografía y uso moderado de Lima son consistentes.
 - [ ] Los módulos cumplen una función; evité tarjetas por defecto.
-- [ ] Revisé 1440, 768, 390 y 320 px y ambos temas.
+- [ ] Revisé 1440, 768, 390 y 320 px en tema claro; si se habilita tema manual oscuro, también en ese tema.
 - [ ] Revisé teclado, foco, contraste, alt, etiquetas y reduced motion.
 - [ ] Revisé estados de carga, vacío, error, éxito y deshabilitado pertinentes.
 - [ ] Datos verificados, estimaciones y contenido IA son distinguibles.
