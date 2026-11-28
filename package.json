@@ -2,12 +2,14 @@
   "name": "amazonia-explorer-ai",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:catalog": "node --experimental-strip-types --test tests/destinations.test.mjs"
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --experimental-strip-types --test \"tests/**/*.test.mjs\""
   },
   "dependencies": {
     "next": "16.4.6",
@@ -23,5 +25,8 @@
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=22.6"
   }
 }
