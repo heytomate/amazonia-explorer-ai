@@ -17,21 +17,7 @@
   --focus: #183a2b;
   --shadow-hard: 4px 4px 0 var(--border);
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --background: #121611;
-    --foreground: #f4f3eb;
-    --surface: #1c251e;
-    --primary: #d4f542;
-    --primary-foreground: #121611;
-    --muted: #a4b5a5;
-    --muted-foreground: #a4b5a5;
-    --border: #79917b;
-    --danger: #ff9b91;
-    --focus: #d4f542;
-  }
-}
+/* Light is the product default, independent of system preference. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
