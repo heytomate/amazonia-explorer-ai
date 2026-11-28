@@ -2,10 +2,10 @@ import Image from "next/image";
 import type { Destination } from "../../lib/destinations";
 import { PhotoCredit } from "./photo-credit";
 
-export function DestinationArt({ destination, sizes = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw", eager = false }: { destination: Destination; sizes?: string; eager?: boolean }) {
+export function DestinationArt({ destination, sizes = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" }: { destination: Destination; sizes?: string }) {
   const { photo } = destination;
   if (photo) return <figure className="border border-border bg-surface">
-    <div className="relative aspect-[24/13] overflow-hidden"><Image src={photo.src} alt={photo.alt} fill sizes={sizes} loading={eager ? "eager" : "lazy"} className="object-cover"/></div>
+    <div className="relative aspect-[24/13] overflow-hidden"><Image src={photo.src} alt={photo.alt} fill sizes={sizes} className="object-cover"/></div>
     <PhotoCredit photo={photo} className="border-t border-border text-muted-foreground"/>
   </figure>;
   const urban = destination.categories.includes("Cultura");
