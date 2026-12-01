@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Mandatory Design System — DA Design
 
-Before implementing or modifying any UI, read [DESIGN.md](./DESIGN.md) in the repository root. It is the visual source of truth: Swiss Bento × Neo-Brutalism, zero decorative border radius, No Card by Default, Hierarchy Before Components, Geometry Before Decoration, Content Before Effects, semantic tokens, editorial typography, Swiss modular grid, accessibility and responsive design. Do not introduce generic SaaS aesthetics, rounded components, glassmorphism, gradients or unmodified component-library defaults. Do not alter the design system without explicit project-owner approval. Complete the DESIGN.md acceptance checklist before finishing any UI task. Preserve the Next.js-specific instructions above.
+Before implementing or modifying any UI, read [DESIGN.md](./DESIGN.md) in the repository root. It is the visual source of truth: "Cielo Amazónico" (v2.0, owner-requested on 2026-11-28): photographic hero, blue palette, glass panels over photos only, rounded cards. Use the shared classes and radius tokens in `app/globals.css`, keep text contrast and accessibility, and never add invented content for the sake of the layout. Do not alter the design system without explicit project-owner approval. Complete the DESIGN.md acceptance checklist before finishing any UI task. Preserve the Next.js-specific instructions above.
 
 ## Product scope
 

@@ -1,125 +1,135 @@
-import Form from "next/form";
 import Image from "next/image";
 import Link from "next/link";
 import { categories, destinations, getDestination } from "../lib/destinations";
 import { photos } from "../lib/photos";
 import { DestinationArt } from "./components/destination-art";
 import { PhotoCredit } from "./components/photo-credit";
+import { TripFinder } from "./components/trip-finder";
 import { WeatherIcon } from "./components/weather-icon";
 
-function Arrow({ diagonal = false }: { diagonal?: boolean }) {
-  return <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="shrink-0">{diagonal ? <path d="M5 19 19 5M5 5h14v14"/> : <path d="M3 12h17m-7-7 7 7-7 7"/>}</svg>;
+function Arrow() {
+  return <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="shrink-0"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>;
 }
 
-const field = "mt-1 min-h-12 w-full border border-border bg-surface px-3 text-base";
+const highlights = [
+  { title: "Fichas con fuente", text: "Cada destino enlaza su referencia.", icon: "M6 3h12v18H6V3Zm3 5h6m-6 4h6m-6 4h3" },
+  { title: "Pronóstico de 7 días", text: "De un modelo, con fuente y hora.", icon: "M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18Z" },
+  { title: "Explora sin cuenta", text: "Destinos y clima, libremente.", icon: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm3.5 5.5-2 5-5 2 2-5 5-2Z" },
+  { title: "Tu espacio privado", text: "Cada cuenta ve solo lo suyo.", icon: "M12 3 4 6v6c0 5 3.5 7.5 8 9 4.5-1.5 8-4 8-9V6l-8-3Zm-3 9 2 2 4-4" },
+];
 
 export default function Home() {
   const featured = getDestination("pacaya-samiria") ?? destinations[0];
   const others = ["iquitos", "nauta", "quistococha"].flatMap((slug) => getDestination(slug) ?? []);
+  const suggestions = [featured, ...others];
   const hero = photos.pacayaRiver;
   return (
     <main id="main" className="flex-1">
-      <section aria-labelledby="hero-title">
-        <figure className="flex flex-col border-b border-border lg:flex-col-reverse">
-          <div className="relative h-[52svh] min-h-72 lg:h-[64svh] lg:max-h-[46rem] lg:min-h-[30rem]">
-            <Image src={hero.src} alt={hero.alt} fill sizes="100vw" loading="eager" fetchPriority="high" className="object-cover object-[50%_85%]"/>
+      <section aria-labelledby="hero-title" className="relative isolate bg-navy">
+        <Image src={hero.src} alt={hero.alt} fill sizes="100vw" loading="eager" fetchPriority="high" className="-z-20 object-cover"/>
+        <div aria-hidden="true" className="hero-shade absolute inset-0 -z-10"/>
+        <div className="shell pt-10 pb-3 text-center text-white md:pt-14">
+          <p className="rounded-badge inline-flex items-center gap-2 border border-white/45 bg-white/10 px-4 py-2 text-xs font-semibold tracking-wide uppercase">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M10 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6Zm9 11 1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3Z"/></svg>
+            Planificador de viajes con IA
+          </p>
+          <h1 id="hero-title" className="on-photo mx-auto mt-6 max-w-3xl text-[clamp(2.75rem,7vw,5rem)] leading-[1.02] font-bold tracking-tight">Explora lo indomable.</h1>
+          <p className="on-photo mx-auto mt-5 max-w-xl text-lg leading-relaxed">Ríos, selva y ciudad. Encuentra tu destino en la Amazonía y prepara la aventura.</p>
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <Link href="/planner" className="cta">Planificar mi viaje <Arrow/></Link>
+            <Link href="/explore" className="rounded-ui inline-flex min-h-12 items-center gap-3 border border-white/70 bg-[#05285f]/45 px-6 font-semibold text-white hover:bg-[#05285f]/70">Ver destinos <Arrow/></Link>
           </div>
-          <PhotoCredit photo={hero} className="border-y border-border text-right text-muted-foreground lg:border-t-0"/>
-        </figure>
-        <div className="shell">
-          <div className="relative border-x border-b border-border bg-background p-5 md:p-8 lg:-mt-14 lg:border-t">
-            <div className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:items-end">
-              <div>
-                <p className="eyebrow text-muted-foreground">Perú / Loreto</p>
-                <h1 id="hero-title" className="editorial-title mt-3 text-primary">Explora lo indomable.</h1>
-              </div>
-              <div>
-                <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">Ríos, selva y ciudad. Encuentra tu destino en la Amazonía y prepara la aventura.</p>
-                <Form action="/explore" className="mt-5 grid gap-4 sm:grid-cols-[minmax(0,1fr)_12rem_auto] sm:items-end">
-                  <label className="eyebrow block">¿Qué quieres descubrir?<input type="search" name="q" maxLength={100} placeholder="Lugar o interés" className={`${field} font-sans normal-case tracking-normal`}/></label>
-                  <label className="eyebrow block">Categoría<select name="categoria" defaultValue="" className={`${field} font-sans normal-case tracking-normal`}><option value="">Todas</option>{categories.map((category) => <option key={category} value={category}>{category}</option>)}</select></label>
-                  <button type="submit" className="cta">Explorar <Arrow diagonal /></button>
-                </Form>
-              </div>
+
+          <div className="glass mx-auto mt-16 max-w-5xl p-3 text-foreground md:mt-24 md:p-4">
+            <TripFinder/>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 px-1">
+              <h2 className="eyebrow">Destinos destacados</h2>
+              <Link href="/explore" className="text-link text-sm">Ver todos <Arrow/></Link>
             </div>
+            <ul className="grid gap-3 text-left sm:grid-cols-2 lg:grid-cols-4">
+              {suggestions.map((destination) => <li key={destination.slug}>
+                <Link href={`/destinations/${destination.slug}`} className="card card-link flex h-full min-h-20 items-center gap-3 p-2">
+                  {destination.photo && <span className="rounded-ui relative h-16 w-16 shrink-0 overflow-hidden"><Image src={destination.photo.src} alt="" fill sizes="64px" className="object-cover"/></span>}
+                  <span className="min-w-0"><span className="block text-sm font-bold">{destination.name}</span><span className="mt-1 block text-xs text-muted-foreground">{destination.categories.join(" · ")}</span></span>
+                </Link>
+              </li>)}
+            </ul>
           </div>
+          <PhotoCredit photo={hero} className="mt-3 text-right text-white" element="p"/>
         </div>
       </section>
 
-      <div className="forest editorial-section">
-        <ul className="shell grid gap-x-8 sm:grid-cols-3">
-          {[
-            ["Fichas con fuente", "Cada destino enlaza la referencia que consultamos."],
-            ["Pronóstico de 7 días", "Datos de un modelo meteorológico, con fuente y hora de consulta."],
-            ["Explora sin cuenta", "Descubre destinos y revisa el clima libremente."],
-          ].map(([title, text], index) => <li key={title} className="border-b border-border/40 py-6 sm:border-b-0 md:py-10">
-            <span className="data text-sm text-sun">0{index + 1}</span>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-accent">{title}</h2>
-            <p className="mt-2 leading-relaxed text-muted-foreground">{text}</p>
+      <div className="border-b border-border bg-[#e3eefd]">
+        <ul className="shell grid gap-5 py-6 sm:grid-cols-2 lg:grid-cols-4">
+          {highlights.map((item) => <li key={item.title} className="flex items-center gap-4">
+            <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="shrink-0 text-primary"><path d={item.icon}/></svg>
+            <div><h2 className="font-bold">{item.title}</h2><p className="text-sm text-muted-foreground">{item.text}</p></div>
           </li>)}
         </ul>
       </div>
 
       <div className="shell">
-        <section id="explorar" aria-labelledby="explore-title" className="editorial-section scroll-mt-6">
-          <p className="eyebrow text-muted-foreground">Territorio</p>
-          <h2 id="explore-title" className="section-title mt-3">Más allá del mapa.</h2>
-          <article className="swiss-grid mt-8">
+        <section id="explorar" aria-labelledby="explore-title" className="editorial-section scroll-mt-6 text-center">
+          <p className="badge">Territorio</p>
+          <h2 id="explore-title" className="section-title mt-4">Más allá del mapa.</h2>
+          <article className="card swiss-grid mt-8 !gap-0 text-left">
             <div className="planner-module">
-              <DestinationArt destination={featured} sizes="(min-width: 1024px) 66vw, 100vw"/>
+              <DestinationArt destination={featured} sizes="(min-width: 1024px) 66vw, 100vw" flush/>
             </div>
-            <div className="weather-module flex flex-col justify-end border-b border-border pb-4">
-              <p className="eyebrow text-muted-foreground">{featured.categories.join(" / ")}</p>
+            <div className="weather-module flex flex-col justify-center p-6 md:p-8">
+              <p className="eyebrow text-primary">{featured.categories.join(" / ")}</p>
               <h3 className="section-title mt-2">{featured.name}</h3>
               <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">{featured.description}</p>
-              <Link href={`/destinations/${featured.slug}`} className="nav-link mt-4 gap-2 font-medium text-primary" aria-label={`Ver ficha de ${featured.name}`}>Ver ficha <Arrow diagonal /></Link>
+              <Link href={`/destinations/${featured.slug}`} className="cta mt-6 self-start" aria-label={`Ver ficha de ${featured.name}`}>Ver ficha <Arrow/></Link>
             </div>
           </article>
-          <ul className="mt-10 grid gap-x-6 gap-y-8 md:grid-cols-3">
-            {others.map((destination) => <li key={destination.slug} className="border-b border-border pb-4">
-              <DestinationArt destination={destination} sizes="(min-width: 768px) 33vw, 100vw"/>
-              <h3 className="mt-3 text-2xl font-bold"><Link href={`/destinations/${destination.slug}`} className="nav-link gap-3">{destination.name} <Arrow diagonal /></Link></h3>
-              <p className="text-sm text-muted-foreground">{destination.categories.join(" / ")}</p>
+          <ul className="mt-6 grid gap-6 text-left md:grid-cols-3">
+            {others.map((destination) => <li key={destination.slug} className="card card-link">
+              <DestinationArt destination={destination} sizes="(min-width: 768px) 33vw, 100vw" flush/>
+              <div className="px-5 py-4">
+                <h3 className="text-xl font-bold"><Link href={`/destinations/${destination.slug}`} className="nav-link gap-3">{destination.name} <Arrow/></Link></h3>
+                <p className="text-sm text-muted-foreground">{destination.categories.join(" / ")}</p>
+              </div>
             </li>)}
           </ul>
-          <Link href="/explore" className="nav-link mt-4 gap-2 font-medium text-primary">Ver todos los destinos <Arrow diagonal /></Link>
+          <Link href="/explore" className="btn mt-8">Ver todos los destinos <Arrow/></Link>
         </section>
 
         <nav aria-label="Categorías de destinos" className="editorial-section">
-          <ul className="grid grid-cols-2 border-l border-t border-border lg:grid-cols-4">
-            {categories.map((category) => <li key={category} className="border-b border-r border-border"><Link href={`/explore?categoria=${encodeURIComponent(category)}`} className="flex min-h-24 items-end justify-between gap-2 p-4 text-lg font-bold hover:bg-accent sm:text-2xl">{category}<Arrow diagonal /></Link></li>)}
+          <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {categories.map((category) => <li key={category}><Link href={`/explore?categoria=${encodeURIComponent(category)}`} className="card card-link flex min-h-24 items-center justify-between gap-2 p-5 font-bold text-primary sm:text-xl">{category}<Arrow/></Link></li>)}
           </ul>
         </nav>
 
         <section aria-label="Herramientas de exploración" className="editorial-section swiss-grid">
-          <div id="clima" className="forest weather-module flex scroll-mt-6 flex-col justify-between gap-8 p-6 md:p-8">
+          <div id="clima" className="sky-deep rounded-card weather-module flex scroll-mt-6 flex-col justify-between gap-8 p-6 md:p-8">
             <p className="eyebrow">Clima</p>
             <div>
               <WeatherIcon kind="partly" size={72}/>
-              <h2 className="section-title mt-5 text-accent">Antes de salir.</h2>
-              <p className="mt-4 leading-relaxed">Pronóstico, temperatura y lluvia para orientar tus decisiones de viaje.</p>
+              <h2 className="section-title mt-5">Antes de salir.</h2>
+              <p className="mt-4 leading-relaxed text-muted-foreground">Pronóstico, temperatura y lluvia para orientar tus decisiones de viaje.</p>
             </div>
-            <Link href="/weather" className="cta">Consultar el clima <Arrow diagonal /></Link>
+            <Link href="/weather" className="cta">Consultar el clima <Arrow/></Link>
           </div>
-          <div id="planificador" className="planner-module flex scroll-mt-6 flex-col justify-between gap-8 border border-border bg-surface p-6 md:p-8">
-            <div className="flex items-center justify-between gap-4"><p className="eyebrow text-muted-foreground">Inteligencia artificial</p><span className="bg-accent p-3 text-accent-foreground"><Arrow diagonal /></span></div>
+          <div id="planificador" className="card planner-module flex scroll-mt-6 flex-col justify-between gap-8 p-6 md:p-8">
+            <p className="badge self-start">Inteligencia artificial</p>
             <div>
               <h2 className="section-title max-w-lg">Tu viaje.<br/>Tus reglas.</h2>
               <p className="mt-4 max-w-lg leading-relaxed text-muted-foreground">Elige tus intereses, el tiempo disponible y tu presupuesto. El planificador te ayudará a convertirlos en una propuesta de itinerario.</p>
             </div>
-            <div className="border-t border-border pt-5"><Link href="/planner" className="cta">Planificar con IA <Arrow diagonal /></Link></div>
+            <div><Link href="/planner" className="cta">Planificar con IA <Arrow/></Link></div>
           </div>
         </section>
 
-        <section aria-labelledby="how-title" className="editorial-section border-t border-border pt-6">
-          <p className="eyebrow text-muted-foreground">Experiencia</p>
-          <h2 id="how-title" className="section-title mt-3">De la curiosidad a la aventura.</h2>
-          <ol className="mt-8 grid gap-6 sm:grid-cols-3">
+        <section aria-labelledby="how-title" className="editorial-section text-center">
+          <p className="badge">Experiencia</p>
+          <h2 id="how-title" className="section-title mt-4">De la curiosidad a la aventura.</h2>
+          <ol className="mt-8 grid gap-6 text-left sm:grid-cols-3">
             {[
               ["01", "Descubre", "Encuentra destinos que conecten con tus intereses."],
               ["02", "Personaliza", "Define días, viajeros, presupuesto e intereses y genera una propuesta."],
               ["03", "Prepárate", "Consulta el clima y verifica los detalles antes de salir."],
-            ].map(([number, title, description]) => <li key={number} className="border-t-2 border-primary pt-4"><span className="data text-5xl font-semibold text-primary">{number}</span><h3 className="mt-3 text-xl font-semibold">{title}</h3><p className="mt-2 leading-relaxed text-muted-foreground">{description}</p></li>)}
+            ].map(([number, title, description]) => <li key={number} className="card p-6"><span className="rounded-ui data inline-flex h-12 w-12 items-center justify-center bg-[#e2edfd] text-lg font-semibold text-primary">{number}</span><h3 className="mt-4 text-xl font-semibold">{title}</h3><p className="mt-2 leading-relaxed text-muted-foreground">{description}</p></li>)}
           </ol>
         </section>
       </div>
