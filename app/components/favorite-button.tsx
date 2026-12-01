@@ -19,7 +19,7 @@ export function FavoriteButton({ slug, name, initial, onResult }: Props) {
         else setState(result);
         if (result.ok) setValue(!favorite);
       })}
-      className={`inline-flex min-h-12 items-center gap-3 border border-[#121611] px-4 font-semibold disabled:cursor-wait disabled:opacity-60 ${favorite ? "bg-accent text-accent-foreground" : "bg-surface text-[#121611]"}`}>
+      className={`${favorite ? "cta" : "btn"} disabled:cursor-wait disabled:opacity-60`}>
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill={favorite ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg>
       {pending ? "Guardando…" : favorite ? "En favoritos" : "Guardar en favoritos"}
     </button>

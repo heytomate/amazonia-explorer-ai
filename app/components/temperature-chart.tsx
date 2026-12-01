@@ -40,11 +40,11 @@ export function TemperatureChart({ hours }: { hours: HourlyForecast[] }) {
       <div role="slider" tabIndex={0} aria-label="Hora del gráfico de temperatura; usa las flechas" aria-valuemin={0} aria-valuemax={hours.length - 1} aria-valuenow={index} aria-valuetext={readout} onPointerMove={point} onPointerDown={point} onKeyDown={move} className="relative h-56 cursor-crosshair touch-pan-y">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" className="absolute inset-0 h-full w-full overflow-visible" fill="none">
           {ticks.map((tick) => <line key={tick} x1="0" x2="100" y1={y(tick)} y2={y(tick)} stroke="var(--muted)" strokeOpacity=".45" vectorEffect="non-scaling-stroke"/>)}
-          <line x1={x(index)} x2={x(index)} y1="0" y2="100" stroke="var(--border)" strokeDasharray="3 3" vectorEffect="non-scaling-stroke"/>
+          <line x1={x(index)} x2={x(index)} y1="0" y2="100" stroke="var(--control-border)" strokeDasharray="3 3" vectorEffect="non-scaling-stroke"/>
           <polygon points={`0,100 ${hours.map((hour, i) => `${x(i)},${y(hour.temperature)}`).join(" ")} 100,100`} fill="var(--heat)" fillOpacity=".1"/>
           <polyline points={hours.map((hour, i) => `${x(i)},${y(hour.temperature)}`).join(" ")} stroke="var(--heat)" strokeWidth="2" vectorEffect="non-scaling-stroke"/>
         </svg>
-        <span aria-hidden="true" className="absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 bg-heat outline-2 outline-surface" style={{ left: `${x(index)}%`, top: `${y(selected.temperature)}%` }}/>
+        <span aria-hidden="true" className="rounded-badge absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 bg-heat outline-2 outline-surface" style={{ left: `${x(index)}%`, top: `${y(selected.temperature)}%` }}/>
       </div>
       <p aria-hidden="true" className="eyebrow col-start-2 mt-6 text-rain">Probabilidad de lluvia (0–100 %)</p>
       <div aria-hidden="true" className="relative mt-2 h-20">

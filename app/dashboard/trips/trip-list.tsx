@@ -22,7 +22,7 @@ export function TripList({ trips }: { trips: Trip[] }) {
           <form action={action} className="flex flex-wrap items-center gap-3 py-2">
             <input type="hidden" name="id" value={trip.id}/>
             <p className="text-sm">Esta acción no se puede deshacer.</p>
-            <button type="submit" disabled={pending} className="min-h-11 border-2 border-danger bg-surface px-4 font-semibold text-danger disabled:opacity-60">Confirmar eliminación<span className="sr-only"> de {trip.title}</span></button>
+            <button type="submit" disabled={pending} className="btn !border-2 !border-danger !text-danger disabled:opacity-60">Confirmar eliminación<span className="sr-only"> de {trip.title}</span></button>
           </form>
         </details>
       </li>)}</ul>}

@@ -4,6 +4,10 @@ Demo educativa de desarrollo full stack y CI/CD para descubrir Loreto, Perú, y 
 
 Reglas del proyecto: [PRODUCT.md](./PRODUCT.md) (alcance) y [DESIGN.md](./DESIGN.md) (diseño).
 
+> **Estado (01/12/2026): proyecto cerrado, sin desarrollo previsto.** El MVP está completo en código y funciona en local. No se publicó en producción, no se probó con una clave real de Gemini ni con un proyecto de Supabase en la nube.
+
+**Para levantarlo:** [inicio rápido](#1-inicio-rápido-sin-configurar-nada) · [con cuentas](#2-con-cuentas-y-guardado-supabase-local) · [con IA](#3-con-el-planificador-de-ia) · [problemas frecuentes](#problemas-frecuentes)
+
 ## Funciones
 
 | Ruta | Qué hace | Necesita |
@@ -20,30 +24,92 @@ Sin Gemini o Supabase, la parte pública funciona y la interfaz avisa de lo que 
 
 Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, Supabase (Postgres y Auth), Gemini API, Open-Meteo y GitHub Actions.
 
-## Ejecutar en local
+## Cómo levantarlo
 
-Requiere Node 22.6 o superior.
+### Requisitos
+
+| Herramienta | Para qué | Probado con |
+|---|---|---|
+| [Git](https://git-scm.com/) | Descargar el código | — |
+| [Node.js](https://nodejs.org/) 22.6 o superior (incluye npm) | Ejecutar la app | 26 en local, 22 en CI |
+| [Docker](https://docs.docker.com/get-started/get-docker/), encendido | Solo para cuentas (Supabase local) | 29 |
+
+La CLI de Supabase no necesita instalación: se usa con `npx supabase@3.4.0`. Los ejemplos usan una terminal de Linux o macOS; en Windows, usa PowerShell y cambia `cp` por `copy` (no se probó en Windows).
+
+### 1. Inicio rápido, sin configurar nada
 
 ```bash
+git clone https://github.com/heytomate/amazonia-explorer-ai.git
+cd amazonia-explorer-ai
 npm ci
-cp .env.example .env.local
 npm run dev
 ```
 
-Abre http://localhost:3000.
+Abre **http://localhost:3000**. La primera carga de cada página tarda unos segundos en modo desarrollo. Para detenerlo, pulsa `Ctrl + C`.
 
-### Cuentas con Supabase local
+Así funcionan la portada, el catálogo, las fichas y el clima (necesita internet). Cuentas y planificador aparecen como no habilitados.
 
-Requiere Docker y la [CLI de Supabase](https://supabase.com/docs/guides/local-development) (probado con 3.4.0).
+### 2. Con cuentas y guardado (Supabase local)
+
+Con Docker encendido, dentro de la carpeta del proyecto:
 
 ```bash
-supabase start        # aplica las migraciones de supabase/migrations
-supabase status       # muestra la URL y la clave publicable
+npx supabase@3.4.0 start
+npx supabase@3.4.0 status -o env
+cp .env.example .env.local
 ```
 
-Copia ambos valores a `.env.local` y reinicia el servidor. Este proyecto usa los puertos `553xx` para no chocar con otros. En local no se pide confirmar el correo.
+La primera vez descarga varias imágenes de Docker y puede tardar varios minutos. `start` crea las tablas, las reglas de seguridad y el catálogo a partir de `supabase/migrations`.
 
-> La CLI publica los puertos en todas las interfaces y usa credenciales de desarrollo conocidas. No lo dejes encendido en redes compartidas ni guardes datos reales. Apágalo con `supabase stop`.
+Abre `.env.local` y copia dos valores de la salida de `status`, sin comillas:
+
+| En `.env.local` | Valor de `status -o env` |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | `API_URL` (normalmente `http://127.0.0.1:55321`) |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | `PUBLISHABLE_KEY` |
+
+No copies la clave secreta ni `SERVICE_ROLE_KEY`. Luego reinicia la app (`Ctrl + C` y `npm run dev`).
+
+Para probar, entra en *Ingresar → Crear cuenta* con un correo ficticio, como `alumno@example.test`, y una contraseña de 8 caracteres o más. En local no se pide confirmar el correo. Puedes ver las tablas en Supabase Studio: http://127.0.0.1:55323.
+
+Al terminar:
+
+```bash
+npx supabase@3.4.0 stop    # apaga la base; los datos se conservan
+```
+
+> La CLI publica los puertos en todas las interfaces y usa credenciales de desarrollo conocidas. No lo dejes encendido en redes compartidas ni guardes datos reales.
+
+### 3. Con el planificador de IA
+
+1. Crea una clave en [Google AI Studio](https://aistudio.google.com/apikey).
+2. Escríbela en `.env.local` como `GEMINI_API_KEY=...`. No la subas a GitHub ni la compartas.
+3. Reinicia la app y abre http://localhost:3000/planner.
+
+El planificador funciona sin cuenta. Guardar el itinerario requiere además el paso 2. **Esta integración nunca se probó con una clave real.** Si falla, revisa el modelo (`GEMINI_MODEL`), la cuota de tu cuenta y el mensaje en la terminal.
+
+### Versión compilada (recomendada para presentar)
+
+Carga más rápido que el modo desarrollo:
+
+```bash
+npm run build
+npm start
+```
+
+Si cambias `.env.local`, vuelve a ejecutar `npm run build`.
+
+### Problemas frecuentes
+
+| Síntoma | Qué hacer |
+|---|---|
+| El puerto 3000 está ocupado | `npm run dev -- -p 3001` o `npm start -- -p 3001` |
+| `supabase start` no conecta | Comprueba que Docker esté encendido (`docker ps`) |
+| «Cuentas aún no habilitadas» | Revisa las dos variables de `.env.local` y reinicia; en versión compilada, vuelve a compilar |
+| El clima muestra un error | Open-Meteo falla a veces; pulsa *Reintentar* y revisa tu conexión |
+| El botón del planificador está desactivado | Falta `GEMINI_API_KEY` |
+| Faltan tablas en una base local antigua | `npx supabase@3.4.0 db reset` la reconstruye y **borra sus datos** |
+| Muchos intentos de ingreso fallan seguidos | Supabase local limita registros e ingresos a 30 cada 5 minutos |
 
 ## Variables de entorno
 
@@ -64,7 +130,7 @@ npm run lint
 npm run typecheck
 npm test          # lógica: catálogo, clima, planificador, redirecciones y límites
 npm run build
-supabase test db  # reglas de seguridad por filas (requiere Supabase local)
+npx supabase@3.4.0 test db  # reglas de seguridad por filas (requiere Supabase local)
 ```
 
 GitHub Actions ejecuta estas comprobaciones en cada pull request. Las pruebas de lógica usan el ejecutor de Node (`node:test`), no Vitest como proponía `PRODUCT.md`, para no añadir dependencias.
@@ -78,9 +144,11 @@ GitHub Actions ejecuta estas comprobaciones en cada pull request. Las pruebas de
 - `proxy.ts`: renueva la sesión y redirige las rutas privadas.
 - `lib/destinations.ts` es la fuente del catálogo de la interfaz; la tabla `destinations` lo replica para relacionar favoritos. Al añadir un destino hay que crear también una migración.
 
-## Publicar (pendiente)
+## Publicar (no se hizo)
 
-1. **Supabase:** crear el proyecto, aplicar las migraciones (`supabase link` y `supabase db push`). En *Authentication → URL Configuration*, definir la URL pública y permitir `https://<dominio>/auth/confirm`. Revisar la confirmación por correo y su servicio de envío.
+Pasos orientativos si alguien retoma el proyecto:
+
+1. **Supabase:** crear el proyecto, aplicar las migraciones (`npx supabase@3.4.0 link` y `npx supabase@3.4.0 db push`). En *Authentication → URL Configuration*, definir la URL pública y permitir `https://<dominio>/auth/confirm`. Revisar la confirmación por correo y su servicio de envío.
 2. **Gemini:** crear la clave en [Google AI Studio](https://aistudio.google.com/apikey).
 3. **Vercel:** importar el repositorio, definir las variables y desplegar.
 4. Probar en producción: explorar → clima → generar → ingresar → guardar.
