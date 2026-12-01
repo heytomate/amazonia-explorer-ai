@@ -25,6 +25,9 @@ export type DailyForecast = {
   temperatureMin: number;
   precipitation: number;
   precipitationProbability: number | null;
+  sunrise: string;
+  sunset: string;
+  uvIndexMax: number | null;
 };
 /** Las horas son locales de Perú (sin sufijo de zona); fetchedAt es ISO en UTC. */
 export type Forecast = {
@@ -59,6 +62,43 @@ export function describeWeather(code: number): { label: string; kind: ConditionK
   return { label, kind };
 }
 
+/** Categorías del índice UV según la OMS, sobre el valor redondeado. */
+export function describeUv(index: number) {
+  const value = Math.round(index);
+  return value <= 2 ? "Bajo" : value <= 5 ? "Moderado" : value <= 7 ? "Alto" : value <= 10 ? "Muy alto" : "Extremo";
+}
+
+const periods = ["Madrugada", "Mañana", "Tarde", "Noche"] as const;
+export type DayPart = {
+  date: string;
+  period: (typeof periods)[number];
+  from: string;
+  to: string;
+  temperatureMax: number;
+  precipitationProbability: number | null;
+  weatherCode: number;
+};
+
+/** Agrupa horas consecutivas en bloques de 6 h sin mezclar días. La condición es la más severa del bloque. */
+export function summarizeDayParts(hours: HourlyForecast[], limit = 4): DayPart[] {
+  const parts: DayPart[] = [];
+  for (const hour of hours) {
+    const date = hour.time.slice(0, 10);
+    const period = periods[Math.floor(Number(hour.time.slice(11, 13)) / 6)];
+    const part = parts.at(-1);
+    if (part && part.date === date && part.period === period) {
+      part.to = hour.time;
+      part.temperatureMax = Math.max(part.temperatureMax, hour.temperature);
+      part.weatherCode = Math.max(part.weatherCode, hour.weatherCode);
+      if (hour.precipitationProbability !== null) part.precipitationProbability = Math.max(part.precipitationProbability ?? 0, hour.precipitationProbability);
+    } else {
+      if (parts.length === limit) break;
+      parts.push({ date, period, from: hour.time, to: hour.time, temperatureMax: hour.temperature, precipitationProbability: hour.precipitationProbability, weatherCode: hour.weatherCode });
+    }
+  }
+  return parts;
+}
+
 export function buildForecastUrl({ latitude, longitude }: Pick<Coordinates, "latitude" | "longitude">) {
   const url = new URL("https://api.open-meteo.com/v1/forecast");
   url.search = new URLSearchParams({
@@ -66,7 +106,7 @@ export function buildForecastUrl({ latitude, longitude }: Pick<Coordinates, "lat
     longitude: String(longitude),
     current: "temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m",
     hourly: "temperature_2m,precipitation_probability,precipitation,weather_code",
-    daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max",
+    daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,sunrise,sunset,uv_index_max",
     temperature_unit: "celsius",
     wind_speed_unit: "kmh",
     precipitation_unit: "mm",
@@ -107,7 +147,7 @@ export function normalizeForecast(payload: unknown, fetchedAt: string): Forecast
   const root = record(payload, "raíz");
   const current = record(root.current, "current");
   const hourly = series(record(root.hourly, "hourly"), ["temperature_2m", "precipitation_probability", "precipitation", "weather_code"], "hourly");
-  const daily = series(record(root.daily, "daily"), ["weather_code", "temperature_2m_max", "temperature_2m_min", "precipitation_sum", "precipitation_probability_max"], "daily");
+  const daily = series(record(root.daily, "daily"), ["weather_code", "temperature_2m_max", "temperature_2m_min", "precipitation_sum", "precipitation_probability_max", "sunrise", "sunset", "uv_index_max"], "daily");
   return {
     fetchedAt,
     current: {
@@ -132,6 +172,9 @@ export function normalizeForecast(payload: unknown, fetchedAt: string): Forecast
       temperatureMin: number(daily.at("temperature_2m_min", i), "daily.temperature_2m_min"),
       precipitation: number(daily.at("precipitation_sum", i), "daily.precipitation_sum"),
       precipitationProbability: optionalNumber(daily.at("precipitation_probability_max", i), "daily.precipitation_probability_max"),
+      sunrise: text(daily.at("sunrise", i), "daily.sunrise"),
+      sunset: text(daily.at("sunset", i), "daily.sunset"),
+      uvIndexMax: optionalNumber(daily.at("uv_index_max", i), "daily.uv_index_max"),
     })),
   };
 }

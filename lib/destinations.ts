@@ -1,3 +1,6 @@
+import type { Photo } from "./photos";
+import { photos } from "./photos.ts";
+
 export const categories = ["Naturaleza", "Aventura", "Cultura", "Gastronomía"] as const;
 export type Category = (typeof categories)[number];
 export type Coordinates = {
@@ -18,7 +21,7 @@ export type Destination = {
   source: { name: string; url: string };
   reviewedOn: string;
   coordinates: Coordinates | null;
-  photo: { src: string; alt: string; credit: string; license: string } | null;
+  photo: Photo | null;
 };
 
 export const destinations: readonly Destination[] = [
@@ -29,7 +32,7 @@ export const destinations: readonly Destination[] = [
     activities: ["Recorrer el Malecón Tarapacá", "Descubrir la arquitectura y gastronomía regional"],
     access: "Consulta las conexiones aéreas o fluviales y los servicios locales antes de viajar.",
     source: { name: "PROMPERÚ · Loreto", url: "https://www.peru.travel/es/destinos/loreto" },
-    reviewedOn: "2026-11-28", coordinates: { latitude: -3.74814, longitude: -73.2529, reference: "ciudad de Iquitos", source: { name: "GeoNames", url: "https://www.geonames.org/3696183" } }, photo: null,
+    reviewedOn: "2026-11-28", coordinates: { latitude: -3.74814, longitude: -73.2529, reference: "ciudad de Iquitos", source: { name: "GeoNames", url: "https://www.geonames.org/3696183" } }, photo: photos.iquitosSunset,
   },
   {
     slug: "pacaya-samiria", name: "Pacaya Samiria", locality: "Loreto, Perú",
@@ -38,7 +41,7 @@ export const destinations: readonly Destination[] = [
     activities: ["Observación de fauna con guía", "Recorridos por sectores turísticos autorizados"],
     access: "SERNANP indica que se debe contratar un operador turístico o grupo local autorizado. Confirma el sector, condiciones y tarifas vigentes con la fuente oficial.",
     source: { name: "SERNANP · Pacaya Samiria", url: "https://visitaareasnaturales.sernanp.gob.pe/anps/reserva-nacional-pacaya-samiria/" },
-    reviewedOn: "2026-11-28", coordinates: null, photo: null,
+    reviewedOn: "2026-11-28", coordinates: null, photo: photos.pacayaMirror,
   },
   {
     slug: "quistococha", name: "Quistococha", locality: "San Juan Bautista, Maynas",
@@ -47,7 +50,7 @@ export const destinations: readonly Destination[] = [
     activities: ["Conocer el entorno de la laguna si está habilitado"],
     access: "El inventario registra acceso terrestre desde Iquitos. Existen obras de mejoramiento; no se ha confirmado apertura actual. Consulta antes de desplazarte.",
     source: { name: "MINCETUR · Inventario turístico", url: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=151" },
-    reviewedOn: "2026-11-28", coordinates: { latitude: -3.82873, longitude: -73.3188, reference: "laguna de Quistococha", source: { name: "OpenStreetMap", url: "https://www.openstreetmap.org/way/45067649" } }, photo: null,
+    reviewedOn: "2026-11-28", coordinates: { latitude: -3.82873, longitude: -73.3188, reference: "laguna de Quistococha", source: { name: "OpenStreetMap", url: "https://www.openstreetmap.org/way/45067649" } }, photo: photos.quistocochaBeach,
   },
   {
     slug: "nauta", name: "Nauta", locality: "Provincia de Loreto",
@@ -56,7 +59,7 @@ export const destinations: readonly Destination[] = [
     activities: ["Conocer el entorno portuario", "Consultar opciones de recorridos fluviales"],
     access: "El inventario turístico registra conexiones desde el puerto de Nauta. Confirma transporte y condiciones con operadores locales.",
     source: { name: "MINCETUR · Inventario turístico (Comunidad Nativa Amazonas)", url: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=14106" },
-    reviewedOn: "2026-11-28", coordinates: { latitude: -4.50561, longitude: -73.58026, reference: "localidad de Nauta", source: { name: "GeoNames", url: "https://www.geonames.org/3694436" } }, photo: null,
+    reviewedOn: "2026-11-28", coordinates: { latitude: -4.50561, longitude: -73.58026, reference: "localidad de Nauta", source: { name: "GeoNames", url: "https://www.geonames.org/3694436" } }, photo: photos.nautaPort,
   },
   {
     slug: "fundo-pedrito", name: "Fundo Pedrito", locality: "Barrio Florido, Punchana",

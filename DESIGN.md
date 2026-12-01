@@ -1,7 +1,7 @@
 # DESIGN.md — Amazonía Explorer AI
 
-**Versión:** 1.1 · DA Design — Amazonian Swiss Brutalism  
-**Estado:** dirección visual aprobada; implementación pendiente.  
+**Versión:** 1.2 · DA Design — Amazonian Swiss Brutalism  
+**Estado:** dirección visual aprobada; implementación en curso.  
 **Ámbito:** todas las interfaces públicas, privadas, estados y componentes.
 
 ## 1. Contrato obligatorio para agentes
@@ -24,7 +24,9 @@ Principios: **Hierarchy Before Components**, **No Card by Default**, **Geometry 
 
 ## 3. Tokens cromáticos
 
-**Decisión del propietario (28/11/2026):** el tema claro Paper es obligatorio por defecto e independiente del tema del sistema operativo. No activar modo oscuro mediante `prefers-color-scheme`. La columna oscura se conserva como referencia para una opción manual futura, no habilitada en esta fase. Las superficies amplias deben ser claras; Forest se reserva para texto, líneas y acentos.
+**Decisión del propietario (28/11/2026):** el tema claro Paper es obligatorio por defecto e independiente del tema del sistema operativo. No activar modo oscuro mediante `prefers-color-scheme`. La columna oscura se conserva como referencia para una opción manual futura, no habilitada en esta fase. El fondo general es claro. Forest se usa en texto, líneas, acentos y bloques destacados (ver la decisión siguiente).
+
+**Decisión del propietario (28/11/2026, v1.2):** diseños con más vida sin cambiar la geometría; las esquinas siguen en 0 px. Se aprueban: (1) bloques amplios en Forest para destacar un módulo, con texto Paper y acentos Lime o Sun, sin convertirlo en el fondo de toda la página; (2) colores de datos meteorológicos; (3) fotografía protagonista a todo el ancho, con el texto en un bloque sólido, nunca sobre degradados.
 
 | Token | Claro | Oscuro | Uso |
 |---|---|---|---|
@@ -40,6 +42,17 @@ Principios: **Hierarchy Before Components**, **No Card by Default**, **Geometry 
 | border | #121611 | #79917B | Líneas estructurales |
 | danger | #9D2525 | #FF9B91 | Error |
 | focus | #183A2B | #D4F542 | Foco visible |
+
+Colores de datos meteorológicos (acompañados siempre de texto o icono):
+
+| Token | Valor | Uso |
+|---|---|---|
+| sun | #F2B705 | Sol y rayos. Sobre Forest admite texto; sobre claro solo es decorativo |
+| rain | #1F6F9F | Lluvia: iconos y barras sobre claro |
+| rain-bright | #8FD3F4 | Lluvia sobre Forest |
+| heat | #B8431C | Temperatura: líneas y barras sobre claro |
+
+Dentro de un bloque Forest el foco visible es Lime.
 
 Paleta de marca: Forest `#183A2B`, Electric Lime `#D4F542`, Paper `#F4F3EB`, Carbon `#121611`, Moss `#79917B`.
 
@@ -130,6 +143,8 @@ Usar mayúsculas en etiquetas breves o titulares intencionales, no en párrafos 
 
 Wordmark propuesto: `amazonia.` con descriptor `EXPLORER AI`. No usar símbolos de marca registrada sin autorización. Fotografías documentales de selva, ríos, fauna, cultura y experiencias locales. Recortes rectangulares intencionales; no fotomontajes sobrecargados ni texto incrustado. Usar imágenes optimizadas con dimensiones reservadas, alt descriptivo y atribución/licencia registrada. Las imágenes generadas no deben hacerse pasar por fotografías verificadas de un lugar real.
 
+Las portadas pueden ocupar todo el ancho. El texto y los controles van en un bloque sólido (Paper o Forest) contiguo o superpuesto a la foto. Cada foto muestra autor, licencia, enlace de origen e indica si fue adaptada; los datos viven en `lib/photos.ts`.
+
 ## 7. Componentes
 
 | Elemento | Regla |
@@ -150,7 +165,7 @@ Iconos Lucide outline de 20/24 px, con etiqueta accesible. Objetivo táctil mín
 ## 8. Especificación por pantalla
 
 ### `/` — Inicio público
-Navbar: marca, Explorar, Clima, Planificar con IA, Ingresar. Hero 5/7: titular editorial «Explora lo indomable.» sobre Paper, descripción y CTA Lima a la izquierda, fotografía de río/selva a la derecha. Después: destinos destacados 7/5, clima + planificador 4/8, categorías como enlaces, cómo funciona y footer con fuentes. No carrusel genérico. Móvil: titular, CTA, foto y módulos apilados.
+Navbar: marca, Explorar, Clima, Planificar con IA, Ingresar. Portada con fotografía de río/selva a todo el ancho y un bloque sólido con el titular «Explora lo indomable.» y un buscador de destinos con CTA Lima. El buscador filtra el catálogo. Después: destinos destacados 7/5, clima + planificador 4/8, categorías como enlaces, cómo funciona y footer con fuentes. No carrusel genérico. Móvil: titular, CTA, foto y módulos apilados.
 
 ### `/explore` — Catálogo
 H1, contador de resultados, búsqueda y filtros rectangulares (Todos, Naturaleza, Aventura, Cultura, Gastronomía). Escritorio: tres columnas de fichas o filtros/resultados 3/9; móvil: una columna y filtros accesibles. Cada entrada presenta foto, categoría, título, localidad, descripción corta y enlace. Favoritos si está habilitado. Estados de carga, error y sin resultados.
@@ -161,7 +176,7 @@ Contenido editorial inicial: Loreto, con Iquitos, Nauta, Pacaya Samiria, Quistoc
 Breadcrumb, título y localidad; fotografía 8/12 + datos prácticos 4/12. Luego descripción, actividades, acceso verificado, resumen meteorológico y destinos relacionados. CTA «Incluir en mi itinerario». Mostrar datos desconocidos como tales. No sugerir que se realizan reservas o pagos.
 
 ### `/weather` — Clima
-Selector de localidad, temperatura grande en Mono, icono y condición. Composición escritorio 8/4: pronóstico y detalles actuales. Gráfico horario, tabla diaria, humedad, precipitación, viento, fuente y actualización. Unidades y etiquetas explícitas. Móvil: apilado y tabla adaptable. Diferenciar pronóstico de observación. Si falla la API, mostrar error/reintentar, no números inventados. Consejos de viaje sin prometer condiciones seguras.
+Selector de localidad, fotografía del lugar cuando exista, temperatura grande en Mono, icono a color y condición en un bloque Forest. Composición escritorio 8/4. Resumen por momentos del día, barras de probabilidad de lluvia y de rango de temperatura, amanecer, atardecer e índice UV. Gráfico horario, tabla diaria, humedad, precipitación, viento, fuente y actualización. Unidades y etiquetas explícitas. Móvil: apilado y tabla adaptable. Diferenciar pronóstico de observación. Si falla la API, mostrar error/reintentar, no números inventados. Consejos de viaje sin prometer condiciones seguras.
 
 ### `/planner` — Planificador IA
 Formulario: destino, duración, viajeros, presupuesto, intereses. Etiquetas claras, validación y CTA «Generar itinerario». Resultados 5/7: conversación/refinamiento a la izquierda, itinerario estructurado por días a la derecha. Actividades, localidad, tiempos cuando correspondan, costes estimados identificados y acción de guardar para usuarios autenticados. Móvil: resultado primero tras generar; refinamiento accesible. Estados generando, parcial, vacío, error y reintento. Identificar contenido generado por IA, distinguir información verificada y evitar inventar disponibilidad o precios. No simular éxito.
