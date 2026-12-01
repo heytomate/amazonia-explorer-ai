@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { destinations, getDestination } from "../../../lib/destinations";
 import { DestinationArt } from "../../components/destination-art";
+import { WeatherSummary } from "../../components/weather-summary";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -29,11 +30,11 @@ export default async function DestinationPage({ params }: Props) {
         <h2 className="text-xl font-semibold">Antes de visitar</h2>
         <p className="mt-4 leading-relaxed">{destination.access}</p>
         <p className="mt-4 text-sm text-muted-foreground">Horarios, precios y apertura actual: sin confirmar.</p>
-        <p className="mt-4 text-sm text-muted-foreground">Clima del destino: integración pendiente.</p>
         <a className="nav-link mt-4 font-medium text-primary underline underline-offset-4" href={destination.source.url} target="_blank" rel="noopener noreferrer">Consultar fuente <span aria-hidden="true">↗</span></a>
       </aside>
     </div>
     <section className="mt-12 max-w-3xl border-t border-border pt-5"><h2 className="section-title">Sobre el destino</h2><p className="mt-4 text-lg leading-relaxed">{destination.description}</p></section>
+    <section aria-labelledby="destination-weather" className="mt-8 max-w-3xl border-t border-border pt-5"><h2 id="destination-weather" className="section-title">Clima</h2>{destination.coordinates ? <WeatherSummary slug={destination.slug}/> : <p className="mt-4 text-muted-foreground">Clima no disponible: este destino aún no tiene un punto de referencia verificado.</p>}</section>
     <section className="mt-8 max-w-3xl border-t border-border pt-5"><h2 className="section-title">Qué explorar</h2><ul className="mt-4 list-disc space-y-2 pl-5">{destination.activities.map((activity) => <li key={activity}>{activity}</li>)}</ul><p className="mt-5 text-sm text-muted-foreground">Planificador de itinerarios: próximo incremento.</p></section>
     <section className="mt-8 border-t border-border pt-5"><h2 className="text-xl font-semibold">Fuente editorial</h2><a href={destination.source.url} target="_blank" rel="noopener noreferrer" className="nav-link break-words text-primary underline underline-offset-4">{destination.source.name}</a><p className="text-sm text-muted-foreground">Consulta documental: <time dateTime={destination.reviewedOn}>28/11/2026</time>. No equivale a confirmación operativa.</p></section>
     {related.length > 0 && <section className="mt-12 border-t border-border pt-5"><h2 className="section-title">Sigue explorando</h2><ul className="mt-4 grid gap-4 sm:grid-cols-3">{related.map((item) => <li key={item.slug} className="border-b border-border"><Link href={`/destinations/${item.slug}`} className="nav-link gap-3 font-medium">{item.name} <span aria-hidden="true">↗</span></Link></li>)}</ul></section>}

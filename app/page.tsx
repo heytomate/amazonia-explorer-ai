@@ -73,7 +73,7 @@ export default function Home() {
               <h2 className="section-title mt-5">Antes de salir.</h2>
               <p className="mt-4 leading-relaxed">Pronóstico, temperatura y lluvia para orientar tus decisiones de viaje.</p>
             </div>
-            <p className="eyebrow border-t border-current pt-3">Integración meteorológica pendiente</p>
+            <Link href="/weather" className="nav-link gap-2 border-t border-current pt-2 font-medium">Consultar el clima <Arrow diagonal /></Link>
           </div>
           <div id="planificador" className="planner-module flex scroll-mt-6 flex-col justify-between gap-8 border border-border bg-surface p-6 md:p-8">
             <div className="flex items-center justify-between gap-4"><p className="eyebrow text-muted-foreground">04 / Inteligencia artificial</p><span className="bg-accent p-3 text-accent-foreground"><Arrow diagonal /></span></div>

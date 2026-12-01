@@ -1,5 +1,12 @@
 export const categories = ["Naturaleza", "Aventura", "Cultura", "Gastronomía"] as const;
 export type Category = (typeof categories)[number];
+export type Coordinates = {
+  latitude: number;
+  longitude: number;
+  /** Lugar que representa el punto; no siempre es la entrada del atractivo. */
+  reference: string;
+  source: { name: string; url: string };
+};
 export type Destination = {
   slug: string;
   name: string;
@@ -10,7 +17,7 @@ export type Destination = {
   access: string;
   source: { name: string; url: string };
   reviewedOn: string;
-  coordinates: { latitude: number; longitude: number } | null;
+  coordinates: Coordinates | null;
   photo: { src: string; alt: string; credit: string; license: string } | null;
 };
 
@@ -22,7 +29,7 @@ export const destinations: readonly Destination[] = [
     activities: ["Recorrer el Malecón Tarapacá", "Descubrir la arquitectura y gastronomía regional"],
     access: "Consulta las conexiones aéreas o fluviales y los servicios locales antes de viajar.",
     source: { name: "PROMPERÚ · Loreto", url: "https://www.peru.travel/es/destinos/loreto" },
-    reviewedOn: "2026-11-28", coordinates: null, photo: null,
+    reviewedOn: "2026-11-28", coordinates: { latitude: -3.74814, longitude: -73.2529, reference: "ciudad de Iquitos", source: { name: "GeoNames", url: "https://www.geonames.org/3696183" } }, photo: null,
   },
   {
     slug: "pacaya-samiria", name: "Pacaya Samiria", locality: "Loreto, Perú",
@@ -40,7 +47,7 @@ export const destinations: readonly Destination[] = [
     activities: ["Conocer el entorno de la laguna si está habilitado"],
     access: "El inventario registra acceso terrestre desde Iquitos. Existen obras de mejoramiento; no se ha confirmado apertura actual. Consulta antes de desplazarte.",
     source: { name: "MINCETUR · Inventario turístico", url: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=151" },
-    reviewedOn: "2026-11-28", coordinates: null, photo: null,
+    reviewedOn: "2026-11-28", coordinates: { latitude: -3.82873, longitude: -73.3188, reference: "laguna de Quistococha", source: { name: "OpenStreetMap", url: "https://www.openstreetmap.org/way/45067649" } }, photo: null,
   },
   {
     slug: "nauta", name: "Nauta", locality: "Provincia de Loreto",
@@ -49,7 +56,7 @@ export const destinations: readonly Destination[] = [
     activities: ["Conocer el entorno portuario", "Consultar opciones de recorridos fluviales"],
     access: "El inventario turístico registra conexiones desde el puerto de Nauta. Confirma transporte y condiciones con operadores locales.",
     source: { name: "MINCETUR · Inventario turístico (Comunidad Nativa Amazonas)", url: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=14106" },
-    reviewedOn: "2026-11-28", coordinates: null, photo: null,
+    reviewedOn: "2026-11-28", coordinates: { latitude: -4.50561, longitude: -73.58026, reference: "localidad de Nauta", source: { name: "GeoNames", url: "https://www.geonames.org/3694436" } }, photo: null,
   },
   {
     slug: "fundo-pedrito", name: "Fundo Pedrito", locality: "Barrio Florido, Punchana",
@@ -58,7 +65,7 @@ export const destinations: readonly Destination[] = [
     activities: ["Consultar las actividades de interpretación de fauna disponibles"],
     access: "El inventario registra un tramo a pie desde Barrio Florido. Confirma el traslado al centro poblado y las condiciones de visita.",
     source: { name: "MINCETUR · Fundo Pedrito", url: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=10957" },
-    reviewedOn: "2026-11-28", coordinates: null, photo: null,
+    reviewedOn: "2026-11-28", coordinates: { latitude: -3.63983, longitude: -73.21573, reference: "centro poblado Barrio Florido", source: { name: "GeoNames", url: "https://www.geonames.org/3827827" } }, photo: null,
   },
   {
     slug: "isla-de-los-monos", name: "Isla de los Monos", locality: "Entorno fluvial de Iquitos",
