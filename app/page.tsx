@@ -107,7 +107,7 @@ export default function Home() {
               <h2 className="section-title max-w-lg">Tu viaje.<br/>Tus reglas.</h2>
               <p className="mt-4 max-w-lg leading-relaxed text-muted-foreground">Elige tus intereses, el tiempo disponible y tu presupuesto. El planificador te ayudará a convertirlos en una propuesta de itinerario.</p>
             </div>
-            <div className="border-t border-border pt-3"><p className="eyebrow text-muted-foreground">Planificador IA · próxima fase</p></div>
+            <div className="border-t border-border pt-5"><Link href="/planner" className="cta">Planificar con IA <Arrow diagonal /></Link></div>
           </div>
         </section>
 
@@ -117,7 +117,7 @@ export default function Home() {
           <ol className="mt-8 grid gap-6 sm:grid-cols-3">
             {[
               ["01", "Descubre", "Encuentra destinos que conecten con tus intereses."],
-              ["02", "Personaliza", "Define cómo quieres vivir tu experiencia."],
+              ["02", "Personaliza", "Define días, viajeros, presupuesto e intereses y genera una propuesta."],
               ["03", "Prepárate", "Consulta el clima y verifica los detalles antes de salir."],
             ].map(([number, title, description]) => <li key={number} className="border-t-2 border-primary pt-4"><span className="data text-5xl font-semibold text-primary">{number}</span><h3 className="mt-3 text-xl font-semibold">{title}</h3><p className="mt-2 leading-relaxed text-muted-foreground">{description}</p></li>)}
           </ol>

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { destinations, getDestination } from "../../../lib/destinations";
+import { FavoriteControl } from "../../components/favorite-control";
 import { DestinationArt } from "../../components/destination-art";
 import { PhotoCredit } from "../../components/photo-credit";
 import { WeatherSummary } from "../../components/weather-summary";
@@ -54,7 +56,10 @@ export default async function DestinationPage({ params }: Props) {
             <ol className="mt-5 grid gap-x-6 gap-y-6 md:grid-cols-2">
               {destination.activities.map((activity, index) => <li key={activity} className="border-t-4 border-primary pt-3"><span aria-hidden="true" className="data text-4xl font-semibold text-primary">{String(index + 1).padStart(2, "0")}</span><p className="mt-2 text-lg font-medium leading-snug">{activity}</p></li>)}
             </ol>
-            <p className="mt-5 text-sm text-muted-foreground">Planificador de itinerarios: próximo incremento.</p>
+            <div className="mt-6 flex flex-wrap items-start gap-x-6 gap-y-3">
+              <Link href={`/planner?destino=${destination.slug}`} className="cta">Incluir en mi itinerario <span aria-hidden="true">↗</span></Link>
+              <Suspense fallback={null}><FavoriteControl slug={destination.slug} name={destination.name}/></Suspense>
+            </div>
           </section>
           <section aria-labelledby="destination-weather" className="mt-12 border border-border bg-surface p-5 md:p-8">
             <h2 id="destination-weather" className="section-title">Clima</h2>

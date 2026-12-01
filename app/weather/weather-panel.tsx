@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
+import Link from "next/link";
 import { destinations, getDestination } from "../../lib/destinations";
 import { describeUv, describeWeather, summarizeDayParts, type DailyForecast, type WeatherResponse } from "../../lib/weather";
 import { PhotoCredit } from "../components/photo-credit";
@@ -138,6 +139,7 @@ function ForecastData({ data, onRefresh }: { data: WeatherResponse; onRefresh: (
     <section aria-label="Fuente y actualización" className="mt-8 text-sm text-muted-foreground">
       <p>Datos meteorológicos: <a className="underline underline-offset-4" href={data.source.url} target="_blank" rel="noopener noreferrer">{data.source.name}</a> (<a className="underline underline-offset-4" href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">{data.source.license}</a>), presentados con traducción y redondeo. Consulta: {formatFetchedAt(data.fetchedAt)} (hora de Perú).</p>
       <p className="mt-2">Punto de referencia: {destination.reference} (<a className="underline underline-offset-4" href={destination.coordinatesSource.url} target="_blank" rel="noopener noreferrer">{destination.coordinatesSource.name}</a>). Puede no coincidir con la entrada ni con las condiciones exactas del atractivo.</p>
+      <p className="mt-3"><Link className="nav-link font-medium text-foreground underline underline-offset-4" href={`/planner?destino=${destination.slug}`}>Planificar un viaje a {destination.name}</Link></p>
       <button type="button" onClick={onRefresh} className="mt-4 min-h-11 border border-border bg-surface px-4 font-medium text-foreground hover:bg-background">Actualizar</button>
     </section>
   </>;
